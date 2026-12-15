@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCEANIC BURGUER - Hambúrgueres na Chapa e Rodízio em Campo Grande MS</title>
+  <meta name="description" content="OCEANIC BURGUER - Hambúrgueres artesanais preparados na chapa e rodízio completo na Av. Bom Pastor, 132 em Campo Grande - MS." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0B0B0C;
+      --surface: #141416;
+      --surface-hover: #1C1C20;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(217, 119, 36, 0.4);
+      --text-main: #F5F5F7;
+      --text-muted: #A1A1A6;
+      --text-dim: #6E6E73;
+      --accent: #D97724;
+      --accent-hover: #C5681B;
+      --status-open: #30D158;
+      --status-closed: #FF453A;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 11, 12, 0.92);
+      border-bottom: 1px solid var(--border);
+      height: 70px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .status-pill.is-open .status-dot {
+      background: var(--status-open);
+      box-shadow: 0 0 8px var(--status-open);
+    }
+
+    .status-pill.is-closed .status-dot {
+      background: var(--status-closed);
+      box-shadow: 0 0 8px var(--status-closed);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: var(--surface);
+    }
+
+    .mobile-toggle {
+      display: none;
+      padding: 0.5rem;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 1rem;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-meta-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .hero-meta-label {
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .image-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      background: rgba(11, 11, 12, 0.85);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Rodizio */
+    .rodizio-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: stretch;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    .rodizio-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .feature-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .feature-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Cardápio */
+    .menu-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 2rem 0 2.5rem 0;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .menu-tab {
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .menu-tab.is-active,
+    .menu-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .menu-tab.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-card-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-card-price {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .add-btn {
+      align-self: flex-end;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+
+    /* Floating Comanda Bar */
+    .comanda-bar {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      z-index: 99;
+      background: rgba(28, 28, 32, 0.96);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      width: calc(100% - 2rem);
+      max-width: 500px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .comanda-bar.is-visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .comanda-info {
+      flex: 1;
+    }
+
+    .comanda-count {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .comanda-total {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Location & Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .info-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .info-sub {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .info-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3.5rem 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.84375rem;
+      color: var(--text-dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .rodizio-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1.25rem;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rodizio-features {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .status-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / BARRA DE STATUS -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">OCEANIC <span>BURGUER</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#destaques">Destaques</a>
+        <a href="#rodizio">Rodízio</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#localizacao">Como Chegar</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="statusPill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusLabel">Verificando status...</span>
+        </div>
+
+        <a href="https://wa.me/5567993343183?text=Ola,%20gostaria%20de%20fazer%20um%20pedido%20ou%20reserva" target="_blank" rel="noopener" class="btn btn-primary">
+          Pedir no WhatsApp
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO PRINCIPAL -->
+    <section id="destaques">
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">Av. Bom Pastor, 132 — Campo Grande, MS</span>
+          <h1 class="hero-title">Hambúrguer na chapa e rodízio completo.</h1>
+          <p class="section-desc">Carnes artesanais preparadas no ponto certo, queijo derretido e porções variadas em um ambiente acolhedor para ir com amigos ou família.</p>
+
+          <div class="hero-ctas">
+            <a href="https://wa.me/5567993343183?text=Ola,%20gostaria%20de%20fazer%20um%20pedido%20ou%20reserva" target="_blank" rel="noopener" class="btn btn-primary">
+              Pedir ou Reservar no WhatsApp
+            </a>
+            <a href="#cardapio" class="btn btn-outline">Ver Cardápio</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <span class="hero-meta-value">Terça a Domingo</span>
+              <span class="hero-meta-label">18h30 às 23h</span>
+            </div>
+            <div>
+              <span class="hero-meta-value">Vila Vilas Boas</span>
+              <span class="hero-meta-label">Campo Grande - MS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-frame" style="aspect-ratio: 16/10;">
+          <img src="./hero-salao.jpg" alt="Hambúrguer artesanal suculento com cheddar e bacon no prato, acompanhado de drink refrescante e centro de mesa de polvo com aquário iluminado ao fundo" />
+          <div class="image-caption">Experiência OCEANIC: hambúrguer artesanal e ambiente temático único.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODÍZIO -->
+    <section id="rodizio" style="border-top: 1px solid var(--border);">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem auto;">
+        <span class="section-kicker">Formato da Casa</span>
+        <h2 class="section-title">O Rodízio da Bom Pastor</h2>
+        <p class="section-desc">Uma experiência prática para quem quer provar diferentes opções do cardápio sem complicação. Miniburgueres artesanais e porções servidos continuamente na mesa.</p>
+      </div>
+
+      <div class="rodizio-grid">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem;">Variedade e ritmo contínuo</h3>
+            <p style="color: var(--text-muted); font-size: 0.9375rem; line-height: 1.6;">Servido direto na mesa com miniburgueres artesanais, acompanhamentos e combinações preparadas na hora. Cada rodada traz novas opções do cardápio.</p>
+
+            <div class="rodizio-features">
+              <div class="feature-item">
+                <div class="feature-title">Miniburgueres na Chapa</div>
+                <div class="feature-desc">Smashes bovinos clássicos, bacon e frango.</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-title">Acompanhamentos</div>
+                <div class="feature-desc">Porções de batatas crocantes inclusas.</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <a href="https://wa.me/5567993343183?text=Ola,%20gostaria%20de%20saber%20valores%20e%20informacoes%20sobre%20o%20rodizio" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.8125rem;">Consultar valores do rodízio no WhatsApp</a>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <div class="image-frame" style="aspect-ratio: 16/9;">
+              <img src="./mesa-rodizio.jpg" alt="Mesa de rodízio completa no OCEANIC BURGUER com múltiplos hambúrgueres artesanais, porções de batata frita, petiscos no suporte de polvo e drinks" />
+            </div>
+          </div>
+        </div>
+
+        <div class="image-frame" style="aspect-ratio: 4/5;">
+          <img src="./ambiente.jpg" alt="Famílias e clientes no salão do OCEANIC BURGUER aproveitando o rodízio com ambiente marinho e aquários ao fundo" />
+          <div class="image-caption">Mesa farta e atendimento em ritmo contínuo para toda a família.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO INTERATIVO -->
+    <section id="cardapio" style="border-top: 1px solid var(--border);">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto 2.5rem auto;">
+        <span class="section-kicker">Cardápio</span>
+        <h2 class="section-title">Opções Principais</h2>
+        <p class="section-desc">Monte sua seleção e envie o pedido diretamente para o nosso atendimento no WhatsApp.</p>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="menu-tab is-active" data-filter="all">Todos os itens</button>
+        <button class="menu-tab" data-filter="burgers">Hambúrgueres</button>
+        <button class="menu-tab" data-filter="sides">Acompanhamentos</button>
+        <button class="menu-tab" data-filter="drinks">Bebidas</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Hamburgueres -->
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Oceanic Cheeseburger</h3>
+              <span class="menu-card-price">R$ 28,90</span>
+            </div>
+            <p class="menu-card-desc">Blend bovino 150g na chapa, queijo prato derretido, maionese temperada da casa e pão brioche tostado.</p>
+          </div>
+          <button class="add-btn" data-name="Oceanic Cheeseburger" data-price="28.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Oceanic Bacon Supreme</h3>
+              <span class="menu-card-price">R$ 36,90</span>
+            </div>
+            <p class="menu-card-desc">Blend bovino 160g, bacon crocante, cheddar cremoso, cebola caramelizada e molho barbecue artesanal.</p>
+          </div>
+          <button class="add-btn" data-name="Oceanic Bacon Supreme" data-price="36.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Smash Duplo Chapa</h3>
+              <span class="menu-card-price">R$ 32,90</span>
+            </div>
+            <p class="menu-card-desc">Dois smashes de 90g com crosta bem selada, queijo prato duplo, picles e molho especial no pão brioche.</p>
+          </div>
+          <button class="add-btn" data-name="Smash Duplo Chapa" data-price="32.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Oceanic Chicken Crispy</h3>
+              <span class="menu-card-price">R$ 29,90</span>
+            </div>
+            <p class="menu-card-desc">Sobrecoxa de frango empanada crocante, alface americana fresca, tomate e maionese verde de alho.</p>
+          </div>
+          <button class="add-btn" data-name="Oceanic Chicken Crispy" data-price="29.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Oceanic Bacon Duplo</h3>
+              <span class="menu-card-price">R$ 40,90</span>
+            </div>
+            <p class="menu-card-desc">Blend bovino 180g com dupla porção de bacon crocante, cheddar derretido, picles e molho especial no pão brioche.</p>
+          </div>
+          <button class="add-btn" data-name="Oceanic Bacon Duplo" data-price="40.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="burgers">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Oceanic Veggie Chapa</h3>
+              <span class="menu-card-price">R$ 27,90</span>
+            </div>
+            <p class="menu-card-desc">Blend vegetal 150g na chapa com queijo derretido, alface, tomate e molho tártaro no pão brioche.</p>
+          </div>
+          <button class="add-btn" data-name="Oceanic Veggie Chapa" data-price="27.90">+ Adicionar</button>
+        </div>
+
+        <!-- Acompanhamentos -->
+        <div class="menu-card" data-category="sides">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Batata Rústica Temperada</h3>
+              <span class="menu-card-price">R$ 22,90</span>
+            </div>
+            <p class="menu-card-desc">Porção de batatas rústicas temperadas com ervas e páprica, acompanhadas de maionese verde artesanal.</p>
+          </div>
+          <button class="add-btn" data-name="Batata Rústica Temperada" data-price="22.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="sides">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Batata com Cheddar e Bacon</h3>
+              <span class="menu-card-price">R$ 26,90</span>
+            </div>
+            <p class="menu-card-desc">Porção de batatas fritas cobertas com molho cheddar cremoso e crispy de bacon real.</p>
+          </div>
+          <button class="add-btn" data-name="Batata com Cheddar e Bacon" data-price="26.90">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="sides">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Anéis de Cebola Crocante</h3>
+              <span class="menu-card-price">R$ 23,90</span>
+            </div>
+            <p class="menu-card-desc">Anéis de cebola empanados e fritos na hora, servidos com molho especial da casa.</p>
+          </div>
+          <button class="add-btn" data-name="Anéis de Cebola Crocante" data-price="23.90">+ Adicionar</button>
+        </div>
+
+        <!-- Bebidas -->
+        <div class="menu-card" data-category="drinks">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Refrigerante Lata 350ml</h3>
+              <span class="menu-card-price">R$ 6,50</span>
+            </div>
+            <p class="menu-card-desc">Coca-Cola, Coca-Cola Zero, Guaraná Antarctica ou Fanta Laranja.</p>
+          </div>
+          <button class="add-btn" data-name="Refrigerante Lata 350ml" data-price="6.50">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="drinks">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Suco Natural 500ml</h3>
+              <span class="menu-card-price">R$ 10,00</span>
+            </div>
+            <p class="menu-card-desc">Preparado na hora: Laranja, Limão ou Frutas Vermelhas.</p>
+          </div>
+          <button class="add-btn" data-name="Suco Natural 500ml" data-price="10.00">+ Adicionar</button>
+        </div>
+
+        <div class="menu-card" data-category="drinks">
+          <div>
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Água Gaseificada 500ml</h3>
+              <span class="menu-card-price">R$ 5,00</span>
+            </div>
+            <p class="menu-card-desc">Água com gás natural ou acompanhada de limão siciliano.</p>
+          </div>
+          <button class="add-btn" data-name="Água Gaseificada 500ml" data-price="5.00">+ Adicionar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE COMANDA FLUTUANTE -->
+    <div id="comandaBar" class="comanda-bar">
+      <div class="comanda-info">
+        <div class="comanda-count" id="comandaCount">0 itens selecionados</div>
+        <div class="comanda-total" id="comandaTotal">R$ 0,00</div>
+      </div>
+      <button class="btn btn-primary" id="sendComandaBtn">Finalizar no WhatsApp</button>
+    </div>
+
+    <!-- LOCALIZAÇÃO, HORÁRIO E INSTAGRAM -->
+    <section id="localizacao" style="border-top: 1px solid var(--border);">
+      <div>
+        <span class="section-kicker">Localização & Contato</span>
+        <h2 class="section-title">Como Chegar e Horário de Atendimento</h2>
+        <p class="section-desc">Estamos localizados na Avenida Bom Pastor, referência gastronômica de Campo Grande - MS.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <div class="info-group">
+            <div class="info-label">Endereço</div>
+            <div class="info-value">Av. Bom Pastor, 132</div>
+            <div class="info-sub">Vila Vilas Boas, Campo Grande - MS, 79051-220</div>
+          </div>
+
+          <div class="info-group">
+            <div class="info-label">Horário de Funcionamento</div>
+            <div class="info-value">Terça a Domingo: 18h30 às 23h</div>
+            <div class="info-sub">Fechado às segundas-feiras</div>
+          </div>
+
+          <div class="info-group">
+            <div class="info-label">WhatsApp & Contato</div>
+            <div class="info-value">(67) 99334-3183</div>
+            <div class="info-sub">Atendimento direto para dúvidas, reservas e pedidos.</div>
+          </div>
+
+          <div class="info-group">
+            <div class="info-label">Instagram Oficial</div>
+            <div class="info-value">@oceanicburguer</div>
+            <div class="info-sub">Acompanhe fotos, novidades e horários especiais.</div>
+          </div>
+
+          <div class="info-links">
+            <a href="https://maps.google.com/?q=Av.+Bom+Pastor,+132+-+Vila+Vilas+Boas,+Campo+Grande+-+MS" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.8125rem;">Abrir no Google Maps</a>
+            <a href="https://instagram.com/oceanicburguer" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.8125rem;">Instagram @oceanicburguer</a>
+          </div>
+        </div>
+
+        <div class="image-frame" style="aspect-ratio: 4/3;">
+          <img src="./lanche-destaque.jpg" alt="Detalhe do hambúrguer artesanal OCEANIC servido em prato especial com queijo cheddar derretido, bacon, drink de limão e aquário azul ao fundo" />
+          <div class="image-caption">Hambúrgueres artesanais preparados na chapa e drinks especiais.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-main);">OCEANIC BURGUER</strong> — Av. Bom Pastor, 132, Campo Grande - MS
+      </div>
+      <div>
+        Atendimento: Terça a Domingo, 18h30 às 23h | WhatsApp: (67) 99334-3183
+      </div>
+      <div>
+        Desenvolvido por <a href="#" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); font-weight: 600;">Acqua Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Status de Funcionamento
+      function updateStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0 = Domingo, 1 = Segunda, ...
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const openTime = 18 * 60 + 30; // 18h30
+        const closeTime = 23 * 60;     // 23h00
+
+        const isOpenDay = day !== 1; // Não abre na segunda
+        const isOpenHour = mins >= openTime && mins < closeTime;
+
+        const pill = document.getElementById('statusPill');
+        const label = document.getElementById('statusLabel');
+
+        if (!pill || !label) return;
+
+        if (isOpenDay && isOpenHour) {
+          pill.className = 'status-pill is-open';
+          label.textContent = 'Aberto agora';
+        } else {
+          pill.className = 'status-pill is-closed';
+          label.textContent = 'Fechado agora (Abre as 18h30)';
+        }
+      }
+
+      updateStatus();
+      setInterval(updateStatus, 60000);
+
+      // Menu Mobile Toggle
+      const toggle = document.getElementById('mobileToggle');
+      const nav = document.getElementById('navLinks');
+
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          nav.classList.toggle('is-open');
+        });
+
+        nav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            nav.classList.remove('is-open');
+          });
+        });
+      }
+
+      // Filtros do Cardápio
+      const tabs = document.querySelectorAll('.menu-tab');
+      const items = document.querySelectorAll('.menu-card');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+
+          tabs.forEach(t => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+
+          items.forEach(item => {
+            const category = item.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Comanda / Pedido no WhatsApp
+      const selectedItems = [];
+      const bar = document.getElementById('comandaBar');
+      const countEl = document.getElementById('comandaCount');
+      const totalEl = document.getElementById('comandaTotal');
+      const sendBtn = document.getElementById('sendComandaBtn');
+      const addBtns = document.querySelectorAll('.add-btn');
+
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-name');
+          const price = parseFloat(btn.getAttribute('data-price'));
+
+          selectedItems.push({ name, price });
+
+          const total = selectedItems.reduce((acc, curr) => acc + curr.price, 0);
+          const count = selectedItems.length;
+
+          countEl.textContent = `${count} ${count === 1 ? 'item selecionado' : 'itens selecionados'}`;
+          totalEl.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+          bar.classList.add('is-visible');
+
+          // Feedback visual no botão
+          const originalText = btn.textContent;
+          btn.textContent = 'Adicionado';
+          btn.style.background = '#D97724';
+          btn.style.color = '#FFF';
+
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+            btn.style.color = '';
+          }, 1000);
+        });
+      });
+
+      sendBtn.addEventListener('click', () => {
+        if (selectedItems.length === 0) return;
+
+        let text = 'Ola! Gostaria de fazer um pedido no OCEANIC BURGUER:\n\n';
+        let total = 0;
+
+        selectedItems.forEach(item => {
+          text += `- ${item.name}: R$ ${item.price.toFixed(2).replace('.', ',')}\n`;
+          total += item.price;
+        });
+
+        text += `\nTotal estimado: R$ ${total.toFixed(2).replace('.', ',')}\n\nPor favor, confirme a disponibilidade e o tempo de preparo.`;
+
+        const waUrl = `https://wa.me/5567993343183?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
